@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VK — проверка просмотров</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f5f6f7; padding:40px }
+        .box { max-width:600px; margin:auto; background:#fff; padding:30px; border-radius:10px }
+        input, button { width:100%; padding:12px; margin-top:10px }
+        button { background:#4c75a3; color:#fff; border:none; font-size:16px }
+        .result { margin-top:20px; font-size:20px; color:#2c7 }
+        .error { margin-top:20px; color:#c33 }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Просмотры VK</h2>
+
+    <form method="post">
+        <input type="text" name="url" placeholder="Вставьте ссылку VK" required>
+        <button type="submit">Проверить</button>
+    </form>
+
+    {% if result %}
+        <div class="result">Просмотров: <b>{{ result }}</b></div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+</div>
+</body>
+</html>
